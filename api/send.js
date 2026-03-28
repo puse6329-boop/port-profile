@@ -1,5 +1,4 @@
-export default async function handler(req, res) {
-
+module.exports = async function (req, res)  {
   if (req.method !== "POST") {
     return res.status(405).send("Method Not Allowed");
   }
