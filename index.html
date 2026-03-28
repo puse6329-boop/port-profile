@@ -237,9 +237,9 @@
 
 <section id="about">
   <h2>About Me</h2>
-  <p>I am G Priyalaxmi, currently pursuing a B.Sc in Data Science(2nd Semester) at Kristu Jayanti University.I have a strong passion for web development and programming.</p>
+  <p>I am G Priyalaxmi, currently pursuing a B.Sc in Data Science (2nd Semester) at Kristu Jayanti University. I have a strong passion for web development and programming.</p>
   <p>I keep learning new technologies and improving my skills. I am always eager to take on new challenges and expand my knowledge in the field of computer science.</p>
-  <p>I like to learn new programming languages. Finnaly I have made a portfolio project called "G Priyalaxmi - Portfolio".</p>
+  <p>I like to learn new programming languages. Finally, I have made a portfolio project called "G Priyalaxmi - Portfolio".</p>
 </section>
 
 <section id="skills">
@@ -252,7 +252,7 @@
     <li>GitHub</li>
     <li>C Programming</li>
     <li>R Programming(basic)</li>
-    <li>Statistics(basic)</li>
+    <li>Statistics(basic) </li>
     <li>C++</li>
     <li>RDBMS</li>
   </ul>
@@ -265,7 +265,7 @@
     <li>Rising Star - Celonis</li>
     <li>ICT Academy - Gen Ai, MongoDB & More</li>
     <li>Process Mining - Celonis</li>
-    <li>Infosys Springboard - Node.js , GitHub</li>
+    <li>Infosys Springboard - Node.js , GitHub </li>
     <li>MongoDB - ICT Academy</li>
   </ul>
 </section>
@@ -290,7 +290,7 @@
   <h2>How can you contact me</h2>
   <p>Email: govindarajpriya333@gmail.com</p>
   <p>College Email: 25dtsa23@kristujayanti.com</p>
-  <p>Phone: +91 9945121640</p>
+  <p>Phone: +91 9945121640  </p>
   <p>
     Instagram:
     <a href="https://instagram.com/govindarajpriya333" target="_blank">
@@ -317,43 +317,38 @@
 </footer>
 
 <script>
-const form = document.getElementById("contactForm");
-const status = document.getElementById("status");
+  const form = document.getElementById("contactForm");
+  const status = document.getElementById("status");
 
-form.addEventListener("submit", async function(e) {
-  e.preventDefault();
+  form.addEventListener("submit", async function(e) {
+    e.preventDefault();
 
-  console.log("FORM WORKING");
+    const formData = {
+      name: form.name.value,
+      email: form.email.value,
+      message: form.message.value
+    };
 
-  const formData = {
-    name: form.name.value,
-    email: form.email.value,
-    message: form.message.value
-  };
+    try {
+      const res = await fetch("http://localhost:5000/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(formData)
+      });
 
-  try {
-    const res = await fetch("/api/send", {   // ✅ FIXED ONLY THIS
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(formData)
-    });
+      const data = await res.text();
 
-    const data = await res.text();
+      status.style.display = "block";
+      status.innerText = data;
 
-    status.style.display = "block";
-    status.innerText = data;
-
-    form.reset();
-
-  } catch (error) {
-    console.log("ERROR:", error);
-    status.style.display = "block";
-    status.innerText = "Something went wrong ❌";
-  }
-});
+      form.reset();
+    } catch (error) {
+      status.style.display = "block";
+      status.innerText = "Error sending message ❌";
+    }
+  });
 </script>
-
 </body>
 </html>
