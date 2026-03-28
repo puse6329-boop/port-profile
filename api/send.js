@@ -1,4 +1,5 @@
-module.exports = async function (req, res)  {
+export default async function handler(req, res) {
+
   if (req.method !== "POST") {
     return res.status(405).send("Method Not Allowed");
   }
@@ -20,18 +21,17 @@ module.exports = async function (req, res)  {
   });
 
   const mailOptions = {
-    from: `"Portfolio Contact" <${process.env.EMAIL_USER}>`,
+    from: process.env.EMAIL_USER,
     to: process.env.EMAIL_USER,
     subject: "New Contact Message",
     text: `Name: ${name}\nEmail: ${email}\nMessage: ${message}`
   };
 
   try {
-    const info = await transporter.sendMail(mailOptions);
-    console.log("EMAIL SENT:", info.response);
-    res.status(200).send("Message Sent ✅");
+    await transporter.sendMail(mailOptions);
+    return res.status(200).send("Message Sent ✅");
   } catch (error) {
-    console.log("EMAIL ERROR:", error);
-    res.status(500).send("Email Failed ❌");
+    console.log(error);
+    return res.status(500).send("Email Failed ❌");
   }
 }
