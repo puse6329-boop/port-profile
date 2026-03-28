@@ -316,7 +316,6 @@
   <p>© 2026 G Priyalaxmi</p>
 </footer>
 
-
 <script>
 const form = document.getElementById("contactForm");
 const status = document.getElementById("status");
@@ -333,7 +332,7 @@ form.addEventListener("submit", async function(e) {
   };
 
   try {
-    const res = await fetch("http://localhost:3000/send", {
+    const res = await fetch("/api/send", {   // ✅ ONLY CHANGE HERE
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -354,7 +353,41 @@ form.addEventListener("submit", async function(e) {
     status.innerText = "Something went wrong ❌";
   }
 });
+</script><script>
+const form = document.getElementById("contactForm");
+const status = document.getElementById("status");
 
+form.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  console.log("FORM WORKING");
+
+  const formData = {
+    name: form.name.value,
+    email: form.email.value,
+    message: form.message.value
+  };
+
+  try {
+    const res = await fetch("/api/send", {   // ✅ ONLY CHANGE HERE
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(formData)
+    });
+
+    const data = await res.text();
+
+    status.style.display = "block";
+    status.innerText = data;
+
+    form.reset();
+
+  } catch (error) {
+    console.log("ERROR:", error);
+    status.style.display = "block";
+    status.innerText = "Something went wrong ❌";
+  }
+});
 </script>
-</body>
-</html>
