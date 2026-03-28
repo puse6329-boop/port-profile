@@ -13,7 +13,6 @@
       margin: 0;
       color: white;
       overflow-x: hidden;
-
       background: linear-gradient(
         -45deg,
         #020617,
@@ -27,9 +26,7 @@
       animation: gradientBG 12s ease infinite;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     @keyframes gradientBG {
       0% { background-position: 0% 50%; }
@@ -37,178 +34,39 @@
       100% { background-position: 0% 50%; }
     }
 
-    .blob {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.6;
-      z-index: -1;
-      animation: float 20s infinite alternate ease-in-out;
-    }
+    .blob { position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.6; z-index: -1; animation: float 20s infinite alternate ease-in-out; }
+    .blob1 { width: 300px; height: 300px; background: #38bdf8; top: 10%; left: 10%; }
+    .blob2 { width: 400px; height: 400px; background: #a855f7; bottom: 10%; right: 10%; }
+    .blob3 { width: 250px; height: 250px; background: #22d3ee; top: 50%; left: 50%; }
 
-    .blob1 {
-      width: 300px;
-      height: 300px;
-      background: #38bdf8;
-      top: 10%;
-      left: 10%;
-    }
+    @keyframes float { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(50px,-50px) scale(1.2); } }
 
-    .blob2 {
-      width: 400px;
-      height: 400px;
-      background: #a855f7;
-      bottom: 10%;
-      right: 10%;
-    }
+    header { text-align: center; padding: 30px; background: rgba(30,41,59,0.7); backdrop-filter: blur(10px); animation: fadeIn 1s ease-in-out; }
+    nav { display: flex; justify-content: center; padding: 12px; flex-wrap: wrap; background: linear-gradient(90deg,#0ea5e9,#a855f7,#22d3ee); background-size: 300% 300%; animation: navMove 6s infinite; position: sticky; top:0; }
+    nav a { color: white; margin: 5px 15px; text-decoration: none; font-weight: bold; transition: 0.3s; }
+    nav a:hover { transform: scale(1.1); color: #020617; }
+    @keyframes navMove { 0% { background-position:0%; } 50% { background-position:100%; } 100% { background-position:0%; } }
 
-    .blob3 {
-      width: 250px;
-      height: 250px;
-      background: #22d3ee;
-      top: 50%;
-      left: 50%;
-    }
+    section { padding: 40px; margin: 20px; border-radius: 15px; background: rgba(255,255,255,0.08); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); transition: 0.3s; }
+    section:hover { transform: translateY(-8px); box-shadow: 0 0 25px rgba(56,189,248,0.4); }
 
-    @keyframes float {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(50px, -50px) scale(1.2); }
-    }
+    h2 { color: #38bdf8; }
+    h3 { color: #a855f7; margin-top: 20px; }
+    ul { list-style-type: square; }
 
-    header {
-      text-align: center;
-      padding: 30px;
-      background: rgba(30, 41, 59, 0.7);
-      backdrop-filter: blur(10px);
-      animation: fadeIn 1s ease-in-out;
-    }
+    form { display: flex; flex-direction: column; max-width: 400px; margin: auto; }
+    input, textarea { margin-bottom: 12px; padding: 12px; border-radius: 8px; border: none; outline: none; }
+    input:focus, textarea:focus { box-shadow: 0 0 10px #38bdf8; }
+    button { padding: 12px; border-radius: 8px; border: none; cursor: pointer; background: linear-gradient(45deg,#0ea5e9,#a855f7); color: white; transition:0.3s; }
+    button:hover { transform: scale(1.05); }
 
-    nav {
-      display: flex;
-      justify-content: center;
-      padding: 12px;
-      flex-wrap: wrap;
+    #status { display:none; margin-top:10px; color: lightgreen; font-weight:bold; }
+    footer { text-align:center; padding:15px; background: rgba(30,41,59,0.7); }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
 
-      background: linear-gradient(90deg, #0ea5e9, #a855f7, #22d3ee);
-      background-size: 300% 300%;
-      animation: navMove 6s infinite;
-
-      position: sticky;
-      top: 0;
-    }
-
-    nav a {
-      color: white;
-      margin: 5px 15px;
-      text-decoration: none;
-      font-weight: bold;
-      transition: 0.3s;
-    }
-
-    nav a:hover {
-      transform: scale(1.1);
-      color: #020617;
-    }
-
-    @keyframes navMove {
-      0% { background-position: 0% }
-      50% { background-position: 100% }
-      100% { background-position: 0% }
-    }
-
-    section {
-      padding: 40px;
-      margin: 20px;
-      border-radius: 15px;
-
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(12px);
-
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      transition: 0.3s;
-    }
-
-    section:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 0 25px rgba(56, 189, 248, 0.4);
-    }
-
-    h2 {
-      color: #38bdf8;
-    }
-
-    h3 {
-      color: #a855f7;
-      margin-top: 20px;
-    }
-
-    ul {
-      list-style-type: square;
-    }
-
-    form {
-      display: flex;
-      flex-direction: column;
-      max-width: 400px;
-      margin: auto;
-    }
-
-    input, textarea {
-      margin-bottom: 12px;
-      padding: 12px;
-      border-radius: 8px;
-      border: none;
-      outline: none;
-    }
-
-    input:focus, textarea:focus {
-      box-shadow: 0 0 10px #38bdf8;
-    }
-
-    button {
-      padding: 12px;
-      border-radius: 8px;
-      border: none;
-      cursor: pointer;
-      background: linear-gradient(45deg, #0ea5e9, #a855f7);
-      color: white;
-      transition: 0.3s;
-    }
-
-    button:hover {
-      transform: scale(1.05);
-    }
-
-    #status {
-      display: none;
-      margin-top: 10px;
-      color: lightgreen;
-      font-weight: bold;
-    }
-
-    footer {
-      text-align: center;
-      padding: 15px;
-      background: rgba(30, 41, 59, 0.7);
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    body::after {
-      content: "";
-      position: fixed;
-      width: 100%;
-      height: 100%;
-      background: url('https://www.transparenttextures.com/patterns/stardust.png');
-      opacity: 0.2;
-      z-index: -1;
-    }
+    body::after { content:""; position:fixed; width:100%; height:100%; background:url('https://www.transparenttextures.com/patterns/stardust.png'); opacity:0.2; z-index:-1; }
   </style>
 </head>
-
 <body>
 
 <div class="blob blob1"></div>
@@ -238,8 +96,8 @@
 <section id="about">
   <h2>About Me</h2>
   <p>I am G Priyalaxmi, currently pursuing a B.Sc in Data Science(2nd Semester) at Kristu Jayanti University.I have a strong passion for web development and programming.</p>
-  <p>I keep learning new technologies and improving my skills. I am always eager to take on new challenges and expand my knowledge in the field of computer science.</p >
-  <p> I like to learn new programming languages. Finnaly I have made a portfolio project called "G Priyalaxmi - Portfolio"ō.</p>
+  <p>I keep learning new technologies and improving my skills. I am always eager to take on new challenges and expand my knowledge in the field of computer science.</p>
+  <p>I like to learn new programming languages. Finally I have made a portfolio project called "G Priyalaxmi - Portfolio".</p>
 </section>
 
 <section id="skills">
@@ -252,7 +110,7 @@
     <li>GitHub</li>
     <li>C Programming</li>
     <li>R Programming(basic)</li>
-    <li>Statistics(basic) </li>
+    <li>Statistics(basic)</li>
     <li>C++</li>
     <li>RDBMS</li>
   </ul>
@@ -265,19 +123,15 @@
     <li>Rising Star - Celonis</li>
     <li>ICT Academy - Gen Ai, MongoDB & More</li>
     <li>Process Mining - Celonis</li>
-    <li>Infosys Springboard - Node.js , GitHub </li>
+    <li>Infosys Springboard - Node.js , GitHub</li>
     <li>MongoDB - ICT Academy</li>
   </ul>
 </section>
 
 <section id="achievements">
   <h2>Achievements & Hobbies</h2>
-
   <h3>Achievements</h3>
-  <ul>
-    <li>Ramanujan Award by Bose</li>
-  </ul>
-
+  <ul><li>Ramanujan Award by Bose</li></ul>
   <h3>Hobbies</h3>
   <ul>
     <li>Drawing</li>
@@ -290,25 +144,18 @@
   <h2>How can you contact me</h2>
   <p>Email: govindarajpriya333@gmail.com</p>
   <p>College Email: 25dtsa23@kristujayanti.com</p>
-  <p>Phone: +91 9945121640  </p>
-  <p>
-    Instagram:
-    <a href="https://instagram.com/govindarajpriya333" target="_blank">
-      govindarajpriya333
-    </a>
-  </p>
+  <p>Phone: +91 9945121640</p>
+  <p>Instagram: <a href="https://instagram.com/govindarajpriya333" target="_blank">govindarajpriya333</a></p>
 </section>
 
 <section id="contact-form">
   <h2>Contact Me</h2>
-
   <form id="contactForm">
     <input type="text" name="name" placeholder="Your Name" required>
     <input type="email" name="email" placeholder="Your Email" required>
     <textarea name="message" rows="5" placeholder="Message" required></textarea>
     <button type="submit">Send Message</button>
   </form>
-
   <p id="status"></p>
 </section>
 
@@ -323,8 +170,6 @@ const status = document.getElementById("status");
 form.addEventListener("submit", async function(e) {
   e.preventDefault();
 
-  console.log("FORM WORKING");
-
   const formData = {
     name: form.name.value,
     email: form.email.value,
@@ -332,58 +177,17 @@ form.addEventListener("submit", async function(e) {
   };
 
   try {
-    const res = await fetch("/api/send", {   // ✅ ONLY CHANGE HERE
+    // ✅ Updated fetch to point to Vercel API
+    const res = await fetch("/api/send", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(formData)
     });
 
     const data = await res.text();
-
     status.style.display = "block";
     status.innerText = data;
-
     form.reset();
-
-  } catch (error) {
-    console.log("ERROR:", error);
-    status.style.display = "block";
-    status.innerText = "Something went wrong ❌";
-  }
-});
-</script><script>
-const form = document.getElementById("contactForm");
-const status = document.getElementById("status");
-
-form.addEventListener("submit", async function(e) {
-  e.preventDefault();
-
-  console.log("FORM WORKING");
-
-  const formData = {
-    name: form.name.value,
-    email: form.email.value,
-    message: form.message.value
-  };
-
-  try {
-    const res = await fetch("/api/send", {   // ✅ ONLY CHANGE HERE
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(formData)
-    });
-
-    const data = await res.text();
-
-    status.style.display = "block";
-    status.innerText = data;
-
-    form.reset();
-
   } catch (error) {
     console.log("ERROR:", error);
     status.style.display = "block";
@@ -391,3 +195,6 @@ form.addEventListener("submit", async function(e) {
   }
 });
 </script>
+
+</body>
+</html>
